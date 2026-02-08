@@ -1,0 +1,39 @@
+1. Nome (primeiro e último) e endereço dos empregados que trabalham no departamento 10
+
+R:  πPrimeiroNome, UltimoNome, Endereco​(σNumDepto=10​(Empregado))
+--------------------------------------------------------------------------------------------------------------------------------------------
+2. Selecione todos os projetos que se localizam no 'Centro'
+
+R:  σLocalizacao=′Centro′​(Projeto)
+--------------------------------------------------------------------------------------------------------------------------------------------
+3. Nome dos departamentos que se localizam no “Centro”
+
+R:  L←σLocalizacao=′Centro′​(Localizacao_Depto)
+     πNomeDepto​(Departamento⋈Departamento.NumDepto=L.NumDepart​L)
+--------------------------------------------------------------------------------------------------------------------------------------------
+4. Nome (primeiro e último) dos empregados que têm dependentes-
+
+R:  πPrimeiroNome, UltimoNome​(Empregado⋈Empregado.NumEmpregado=Dependente.NumEmpregado​Dependente)
+---------------------------------------------------------------------------------------------------------------------------------------------
+5. Nome (primeiro e último) e endereço dos empregados que trabalham no departamento “Pesquisa”
+
+R:   D←σNomeDepto=′Pesquisa′​(Departamento)
+   πPrimeiroNome, UltimoNome, Endereco​(Empregado⋈Empregado.NumDepto=D.NumDepto​D)
+-----------------------------------------------------------------------------------------------------------------------------------------------
+6. Para cada projeto localizado no 'Centro', recuperar o número do projeto, número do departamento e nome (primeiro e último nome) do gerente do departamento
+
+R:           P←σLocalizacao=′Centro′​(Projeto)
+     R←P⋈P.NumDepto=Departamento.NumDepto​Departamento
+Resposta←πNumProj,NumDepto,PrimeiroNome,UltimoNome​(R⋈Departamento.NumGerente=Empregado.NumEmpregado​Empregado)
+------------------------------------------------------------------------------------------------------------------------------------------------
+7. Recuperar o número dos projetos que envolvam um empregado cujo sobrenome seja 'Silva'
+
+R:      E←σUltimoNome=′Silva′​(Empregado)
+Resposta←πNumProj​(Trabalha_em⋈Trabalha_em.NumEmpregado=E.NumEmpregado​E)
+---------------------------------------------------------------------------------------------------------------------------------------------------
+8. Recuperar o nome (primeiro e último) dos empregados que não tenham dependentes
+
+R:        TodosEmpregados←πNumEmpregado,PrimeiroNome,UltimoNome​(Empregado)
+   EmpregadosComDependentes←πNumEmpregado,PrimeiroNome,UltimoNome​(Empregado⋈Dependente)
+  Resposta←πPrimeiroNome,UltimoNome​(TodosEmpregados)−πPrimeiroNome,UltimoNome​(EmpregadosComDependentes)
+---------------------------------------------------------------------------------------------------------------------------------------------------

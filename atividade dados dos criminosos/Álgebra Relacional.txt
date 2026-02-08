@@ -1,0 +1,9 @@
+Quais crimes um determinado criminoso cometeu?
+
+πidCrime,tipoCrime​(Crime⋈Crime.idCrime=CriminosoCrime.idCrime​(σidCriminoso=idC​(CriminosoCrime)))
+
+--------------------------------------------------------------------------------------------------------
+
+Quais crimes uma determinada vítima sofreu?
+
+πidCrime,tipoCrime​(Crime⋈Crime.idCrime=VitimaCrime.idCrime​(σidVitima=idV​(VitimaCrime)))
